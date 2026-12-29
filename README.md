@@ -19,7 +19,7 @@ Nam is on her way to dinner. Twenty-five levels lie between her and the seafood 
 
 Download `Nams-Adventures-macOS.zip` from the [latest release](https://github.com/lydianb79/Nam-s-Adventures/releases/latest), unzip it and open **Nam's Adventures**.
 
-The app is not notarized by Apple. The first time, right-click the app and choose **Open**, then confirm. It needs macOS 12 or later and runs natively on Apple Silicon.
+Since version 1.0.2 the app is signed and notarized by Apple, so it opens normally. It needs macOS 12 or later and a Mac with Apple Silicon.
 
 ## Controls
 
@@ -83,6 +83,14 @@ Tools/build.sh
 ```
 
 The app is written to `Build/Nam's Adventures.app`. Inside the Unity editor, the same build is under **Nam ▸ Build macOS App**.
+
+Sign and notarize the built app for release (written to `Build/release/Nams-Adventures-macOS.zip`):
+
+```bash
+Tools/release.sh
+```
+
+This needs a Developer ID Application certificate and a `notarytool` keychain profile named `notary`; override them with `SIGN_ID` and `NOTARY_PROFILE`. The version comes from `bundleVersion` in `ProjectSettings/ProjectSettings.asset`.
 
 Regenerate assets (each step is optional and independent):
 
